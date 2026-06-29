@@ -224,6 +224,9 @@ function mountSlideout(editorUrl: string) {
   window.addEventListener('keydown', onKey, true)
   window.addEventListener('message', onMsg)
 
+  // Generous window: a full-page capture leaves the host page mid-relayout, so
+  // the editor's 'ready' handshake can be delayed. Only fall back to a separate
+  // window if the editor truly never reports in (e.g. CSP blocked the iframe).
   setTimeout(() => {
     if (!ready) {
       close()
@@ -233,7 +236,7 @@ function mountSlideout(editorUrl: string) {
         /* ignore */
       }
     }
-  }, 2500)
+  }, 6000)
 }
 
 // ---- Injection helpers ----

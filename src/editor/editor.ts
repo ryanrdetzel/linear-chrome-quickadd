@@ -307,11 +307,20 @@ function dismiss() {
   else window.close()
 }
 
+// Tell the slideout host we mounted OK (so it won't fall back to a window).
+// We post repeatedly: after a full-page capture the host page is mid-relayout,
+// so its main thread can be busy enough that a single message races the host's
+// fallback timer. Repeated posts make the handshake reliable.
+function announceReady() {
+  if (inIframe) window.parent.postMessage({ source: 'lqa-editor', type: 'ready' }, '*')
+}
+announceReady()
+for (const delay of [50, 150, 400, 800, 1500]) setTimeout(announceReady, delay)
+
 $<HTMLButtonElement>('close').addEventListener('click', dismiss)
 
 async function init() {
-  // Tell the slideout host we mounted OK (so it won't fall back to a window).
-  if (inIframe) window.parent.postMessage({ source: 'lqa-editor', type: 'ready' }, '*')
+  announceReady()
 
   const stored = (await chrome.storage.session.get(PENDING_KEY))[PENDING_KEY] as
     | PendingCapture
