@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linear Quick-Add</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Linear Quick-Add</h1>
+      <span id="status" class="status status--off">checking…</span>
+    </div>
+
+    <div id="connected" class="hidden">
+      <p class="muted">Capture this page and file it as a Linear issue.</p>
+      <div class="buttons">
+        <button id="fullpage" class="primary">Full-page screenshot</button>
+        <button id="region">Select a region</button>
+        <button id="note">List issue (no screenshot)</button>
+      </div>
+      <button id="disconnect" class="link">Disconnect</button>
+    </div>
+
+    <div id="disconnected" class="hidden">
+      <p class="muted">Connect your Linear account to start capturing issues.</p>
+      <button id="connect" class="primary">Connect to Linear</button>
+    </div>
+
+    <p id="error" class="error hidden"></p>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

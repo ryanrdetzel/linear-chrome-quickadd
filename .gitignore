@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+src/config.local.ts
+key.pem

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Linear Issue</title>
+    <link rel="stylesheet" href="./editor.css" />
+  </head>
+  <body>
+    <div class="app">
+      <button id="close" class="close" title="Close (Esc)">×</button>
+      <section class="canvas-pane">
+        <div class="toolbar">
+          <button data-tool="arrow" class="tool active" title="Arrow">↗</button>
+          <button data-tool="box" class="tool" title="Box">▭</button>
+          <button data-tool="pen" class="tool" title="Pen">✎</button>
+          <button data-tool="highlight" class="tool" title="Highlight">▥</button>
+          <button data-tool="text" class="tool" title="Text">T</button>
+          <span class="sep"></span>
+          <input type="color" id="color" value="#e5484d" title="Color" />
+          <button id="undo" title="Undo">↶ Undo</button>
+          <span class="sep"></span>
+          <span id="capInfo" class="muted"></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="form-pane">
+        <h2>New issue</h2>
+
+        <label>Title</label>
+        <input id="title" type="text" placeholder="Issue title" />
+
+        <label>Team</label>
+        <select id="team"></select>
+
+        <label>Project <span class="muted">(optional)</span></label>
+        <select id="project">
+          <option value="">— none —</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="description" rows="8" placeholder="Details (markdown)…"></textarea>
+
+        <button id="submit" class="primary">Create issue</button>
+        <p id="status" class="status hidden"></p>
+        <a id="issueLink" class="issue-link hidden" target="_blank"></a>
+      </aside>
+    </div>
+
+    <script type="module" src="./editor.ts"></script>
+  </body>
+</html>
